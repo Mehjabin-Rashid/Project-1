@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload</title>
+</head>
+<body>
+
+    <h1>Upload a file</h1>
+    <form id="uploadFrom" enctype="multipart/form-data">
+        <input type="file" id="fileInput" name="file" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <script>
+        async function handelFromSubmit(event) {
+            event.preventDefault();
+            let fromData = new FromData();
+            let fileInput = document.getElementById('fileInput');
+            fromData.append("file", fileInput.files[0]);
+            try {
+                let response = await fetch("http://localhost:5400/Upload", {
+                    method: "POST",
+                    body: fromData
+                });
+                if (response.ok){
+                    alert("File Upload Success");
+                } else {
+                    alert("File Upload Failde");
+                }
+            }catch(e){
+                alert("File Upload failed");
+            }
+        }
+
+        document.getElementById("UploadFrom").addEventListener("submit", handelFromSubmit);
+
+    </script>
+
+</body>
+</html>
